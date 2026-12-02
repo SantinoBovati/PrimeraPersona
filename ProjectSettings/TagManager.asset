@@ -7,6 +7,7 @@ TagManager:
   - CinemachineTarget
   - Projectile
   - Enemy
+  - FinalEnemy
   layers:
   - Default
   - TransparentFX
