@@ -37,8 +37,14 @@ public class ReceiveDamage : MonoBehaviour
             Debug.Log("Hit by projectile");
             Destroy(collision.gameObject);
             health -= 25;
-            HealthText.text = health.ToString();
-            BarraHealth.fillAmount = health / 100f;
+            if (HealthText != null)
+            {
+                HealthText.text = health.ToString();
+            }
+            if (BarraHealth != null)
+            {
+                BarraHealth.fillAmount = health / 100f;
+            }
             Debug.Log("Health: " + health);
             if (health <= 0 && !isDead)
             {
@@ -47,6 +53,10 @@ public class ReceiveDamage : MonoBehaviour
                 Debug.Log("Object destroyed");
 
                 Collider col = GetComponent<Collider>();
+                if (col != null)
+                {
+                    col.enabled = false;
+                }
 
                 DestruirEnemigo();
 

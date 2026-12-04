@@ -6710,6 +6710,9 @@ PrefabInstance:
       addedObject: {fileID: 565393813}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 749c582d875ac374e94cb028e82884c5, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 565393816}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 749c582d875ac374e94cb028e82884c5, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 565393812}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 749c582d875ac374e94cb028e82884c5, type: 3}
       insertIndex: -1
@@ -8309,6 +8312,23 @@ CapsuleCollider:
   m_Height: 1.9925042
   m_Direction: 1
   m_Center: {x: -0, y: 0.9990067, z: 0}
+--- !u!114 &565393816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565393809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66f26b93a20e5594791d7389946cf65c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReceiveDamage
+  health: 100
+  HealthText: {fileID: 0}
+  BarraHealth: {fileID: 0}
+  enemynavigation: {fileID: 565393813}
+  canvasdevida: {fileID: 0}
 --- !u!1 &585369289
 GameObject:
   m_ObjectHideFlags: 0
@@ -22449,6 +22469,37 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1 &1968749952
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1968749953}
+  m_Layer: 0
+  m_Name: meter todo lo que tiene la chica en el chico y seguir haciendo animaciones
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1968749953
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968749952}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.05239, y: 3.84628, z: -33.82654}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2013811545
 GameObject:
   m_ObjectHideFlags: 0
@@ -22944,7 +22995,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 1479372276
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 1
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -24869,3 +24920,4 @@ SceneRoots:
   - {fileID: 293950795}
   - {fileID: 454996052}
   - {fileID: 2035201912}
+  - {fileID: 1968749953}
