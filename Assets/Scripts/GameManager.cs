@@ -12,6 +12,9 @@ public class GameManager : MonoBehaviour
     public int enemigosAsesinados = 0;
     public int totalEnemigosParaGanar = 3;
 
+    [Header("Boss final")]
+    public ReceiveDamage boss;
+
     private bool juegoTerminado = false;
 
     void Awake()

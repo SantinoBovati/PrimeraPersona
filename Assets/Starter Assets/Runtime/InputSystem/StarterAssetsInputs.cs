@@ -1,6 +1,7 @@
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
+using System.Collections;
 #endif
 
 namespace StarterAssets
@@ -24,6 +25,9 @@ namespace StarterAssets
 		public GameObject projectileprefab;
 		public Transform shootspawnpoint;
 		public float shootforce = 30f;
+
+		private int shotsFired = 0;
+		private bool isReloading = false;
 
 #if ENABLE_INPUT_SYSTEM
         public void OnMove(InputValue value)
@@ -55,13 +59,31 @@ namespace StarterAssets
 			Shoot();
         }
 #endif
-		private void Shoot()
+        private void Shoot()
         {
+            if (isReloading) return;
+
             Debug.Log("REAL SHOOT");
-			GameObject newProjectile = Instantiate(projectileprefab, shootspawnpoint.position, shootspawnpoint.rotation);
-			newProjectile.name = "Projectile " + Time.time;
-			newProjectile.GetComponent<Rigidbody>().AddForce(shootspawnpoint.up * shootforce, ForceMode.Impulse);
-			Destroy(newProjectile, 5f);
+            GameObject newProjectile = Instantiate(projectileprefab, shootspawnpoint.position, shootspawnpoint.rotation);
+            newProjectile.name = "Projectile " + Time.time;
+            newProjectile.GetComponent<Rigidbody>().AddForce(shootspawnpoint.up * shootforce, ForceMode.Impulse);
+            Destroy(newProjectile, 5f);
+
+            shotsFired++;
+            if (shotsFired >= 3)
+            {
+                StartCoroutine(Reload());
+            }
+        }
+
+        private IEnumerator Reload()
+        {
+            isReloading = true;
+            Debug.Log("Recargando...");
+            yield return new WaitForSeconds(2f);
+            shotsFired = 0;
+            isReloading = false;
+            Debug.Log("Recarga lista");
         }
 
         public void MoveInput(Vector2 newMoveDirection)

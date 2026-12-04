@@ -2,14 +2,41 @@ using UnityEngine;
 
 public class PlayerCollision : MonoBehaviour
 {
-    private void OnControllerColliderHit(ControllerColliderHit hit)
+    public int vidaMax = 100;
+    public int dano = 20;
+    public float tiempoEntreGolpes = 1f;
+
+    public int vida;
+    float proximoGolpe;
+    bool muerto;
+
+    void Start()
     {
-        if (hit.gameObject.CompareTag("Enemy"))
+        vida = vidaMax;
+    }
+
+    void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        Debug.Log("Choqué con: " + hit.gameObject.name + " / tag: " + hit.gameObject.tag);
+        if (muerto) return;
+        bool isEnemy = hit.collider.CompareTag("Enemy") || hit.collider.CompareTag("FinalEnemy");
+        if (!isEnemy) return;
+        if (Time.time < proximoGolpe) return;
+        Debug.Log("Golpe recibido de " + hit.collider.name + ". Vida: " + vida);
+
+        RecibirDano(dano);
+    }
+
+    public void RecibirDano(int cantidad)
+    {
+        proximoGolpe = Time.time + tiempoEntreGolpes;
+        vida = Mathf.Max(0, vida - cantidad);
+
+        if (vida <= 0)
         {
+            muerto = true;
             if (GameManager.Instance != null)
-            {
                 GameManager.Instance.GameOver();
-            }
         }
     }
 }
