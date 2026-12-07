@@ -17,12 +17,23 @@ public class enemynavigation : MonoBehaviour
         target = GameObject.FindGameObjectWithTag("Player").transform;
         EnemyAnimator = GetComponentInChildren<Animator>();
 
-        InvokeRepeating("UpdateTarget", 3f, 5f);
+        InvokeRepeating("UpdateTarget", 0.5f, 0.5f);
     }
 
     // Update is called once per frame
     void Update()
     {
+
+        float distancia = Vector3.Distance(transform.position, target.position);
+
+        if (distancia <= 1.5f)
+        {
+            EnemyAnimator.SetBool("IsAttacking", true);
+        }
+        else
+        {
+            EnemyAnimator.SetBool("IsAttacking", false);
+        }
 
         if (isDead)
         {
