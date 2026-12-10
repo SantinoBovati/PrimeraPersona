@@ -30,7 +30,7 @@ public class ReceiveDamage : MonoBehaviour
         
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnCollisionStay(Collision collision)
     {
         if (collision.gameObject.CompareTag("Projectile"))
         {

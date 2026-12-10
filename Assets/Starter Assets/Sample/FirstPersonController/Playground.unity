@@ -20423,6 +20423,8 @@ MonoBehaviour:
   panelDerrota: {fileID: 1174745854}
   enemigosAsesinados: 0
   totalEnemigosParaGanar: 3
+  paredDesbloqueo: {fileID: 980608134}
+  destruirParedEnVezDeOcultar: 0
   boss: {fileID: 0}
 --- !u!4 &1623336435
 Transform:

@@ -12,9 +12,14 @@ public class GameManager : MonoBehaviour
     public int enemigosAsesinados = 0;
     public int totalEnemigosParaGanar = 3;
 
+    [Header("ParedRomper")]
+    public GameObject paredDesbloqueo;
+    public bool destruirParedEnVezDeOcultar = false;
+
     [Header("Boss final")]
     public ReceiveDamage boss;
 
+    private bool paredAbierta = false;
     private bool juegoTerminado = false;
 
     void Awake()
@@ -46,6 +51,20 @@ public class GameManager : MonoBehaviour
 
         enemigosAsesinados++;
         ActualizarContadorTexto();
+
+        if (!paredAbierta && enemigosAsesinados >= 2 && paredDesbloqueo != null)
+        {
+            paredAbierta = true;
+
+            if (destruirParedEnVezDeOcultar)
+            {
+                Destroy(paredDesbloqueo);
+            }
+            else
+            {
+                paredDesbloqueo.SetActive(false);
+            }
+        }
 
         if (enemigosAsesinados >= totalEnemigosParaGanar)
         {
