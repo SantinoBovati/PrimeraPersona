@@ -7,9 +7,11 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     public TextMeshProUGUI enemyKilledText;
+    public TextMeshProUGUI specialpointsText;
     public GameObject panelVictoria;
     public GameObject panelDerrota;
     public int enemigosAsesinados = 0;
+    public int puntosEspeciales = 0;
     public int totalEnemigosParaGanar = 3;
 
     [Header("ParedRomper")]
@@ -72,6 +74,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void SumarPuntosEspeciales(int cantidad)
+    {
+        if (juegoTerminado) return;
+
+        puntosEspeciales += cantidad;
+        ActualizarPuntosEspecialesTexto();
+    }
+
     public void GameOver()
     {
         if (juegoTerminado) return;
@@ -101,6 +111,14 @@ public class GameManager : MonoBehaviour
         if (enemyKilledText != null)
         {
             enemyKilledText.text = "Enemigos Asesinados " + enemigosAsesinados;
+        }
+    }
+
+    void ActualizarPuntosEspecialesTexto()
+    {
+        if (specialpointsText != null)
+        {
+            specialpointsText.text = "Puntos Especiales Obtenidos " + puntosEspeciales;
         }
     }
 

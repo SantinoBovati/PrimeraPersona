@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class PlayerCollision : MonoBehaviour
 {
@@ -10,9 +12,12 @@ public class PlayerCollision : MonoBehaviour
     float proximoGolpe;
     bool muerto;
 
+    public UnityEngine.UI.Image barravida;
+
     void Start()
     {
         vida = vidaMax;
+        ActualizarBarraVida();
     }
 
     void OnControllerColliderHit(ControllerColliderHit hit)
@@ -31,12 +36,21 @@ public class PlayerCollision : MonoBehaviour
     {
         proximoGolpe = Time.time + tiempoEntreGolpes;
         vida = Mathf.Max(0, vida - cantidad);
+        ActualizarBarraVida();
 
         if (vida <= 0)
         {
             muerto = true;
             if (GameManager.Instance != null)
                 GameManager.Instance.GameOver();
+        }
+    }
+
+    void ActualizarBarraVida()
+    {
+        if (barravida != null)
+        {
+            barravida.fillAmount = (float)vida / vidaMax;
         }
     }
 }

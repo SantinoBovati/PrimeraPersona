@@ -18,6 +18,9 @@ public class ReceiveDamage : MonoBehaviour
 
     private bool isDead = false;
 
+    [Header("Drop de moneda")]
+    public GameObject monedaPrefab;
+    public float offsetAlturaMoneda = 0.5f;
 
     void Start()
     {
@@ -58,6 +61,8 @@ public class ReceiveDamage : MonoBehaviour
                     col.enabled = false;
                 }
 
+                SoltarMoneda();
+
                 DestruirEnemigo();
 
                 if (col != null)
@@ -83,6 +88,15 @@ public class ReceiveDamage : MonoBehaviour
         }
 
         Destroy(gameObject, 4f);
+    }
+
+    private void SoltarMoneda()
+    {
+        if (monedaPrefab != null)
+        {
+            Vector3 posicionSpawn = transform.position + Vector3.up * offsetAlturaMoneda;
+            Instantiate(monedaPrefab, posicionSpawn, Quaternion.identity);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
