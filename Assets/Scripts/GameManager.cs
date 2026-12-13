@@ -67,11 +67,6 @@ public class GameManager : MonoBehaviour
                 paredDesbloqueo.SetActive(false);
             }
         }
-
-        if (enemigosAsesinados >= totalEnemigosParaGanar)
-        {
-            MostrarPanelVictoria();
-        }
     }
 
     public void SumarPuntosEspeciales(int cantidad)
@@ -118,17 +113,22 @@ public class GameManager : MonoBehaviour
     {
         if (specialpointsText != null)
         {
-            specialpointsText.text = "Puntos Especiales Obtenidos " + puntosEspeciales;
+            specialpointsText.text = "Monedas de Vida Obtenidas " + puntosEspeciales;
         }
     }
 
-    void MostrarPanelVictoria()
+    public void MostrarPanelVictoria()
     {
+        if (juegoTerminado) return;
+
         juegoTerminado = true;
         if (panelVictoria != null)
         {
             panelVictoria.SetActive(true);
         }
-        Time.timeScale = 1f;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = false;
+        Time.timeScale = 0f;
     }
 }

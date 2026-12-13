@@ -3,20 +3,28 @@ using UnityEngine;
 public class Coin : MonoBehaviour
 {
     int coinValue = 1;
+    int CuracionVida = 20;
     private bool collected = false;
-   
-    private void OnTriggerEnter(Collider other)
+
+    private void OnTriggerStay(Collider other)
     {
-        Debug.Log("Algo tocó la moneda: " + other.name + " | Tag: " + other.tag);
         if (collected) return;
+
         if (other.CompareTag("Player"))
         {
-            collected = true;
-            if (GameManager.Instance != null)
+            PlayerCollision playerCollision = other.GetComponent<PlayerCollision>();
+
+            if (playerCollision != null && playerCollision.IntentarCurar(CuracionVida))
             {
-                GameManager.Instance.SumarPuntosEspeciales(coinValue);
+                collected = true;
+
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.SumarPuntosEspeciales(coinValue);
+                }
+
+                Destroy(gameObject);
             }
-            Destroy(gameObject);
         }
     }
 }

@@ -10,6 +10,7 @@ public class enemynavigation : MonoBehaviour
     public Animator EnemyAnimator;
 
     public bool isDead = false;
+    public bool canChasePlayer = true;
 
     void Start()
     {
@@ -17,12 +18,33 @@ public class enemynavigation : MonoBehaviour
         target = GameObject.FindGameObjectWithTag("Player").transform;
         EnemyAnimator = GetComponentInChildren<Animator>();
 
+        if (agent != null && agent.enabled && !canChasePlayer)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+
         InvokeRepeating("UpdateTarget", 0.5f, 0.5f);
     }
 
     // Update is called once per frame
     void Update()
     {
+
+        if (isDead)
+        {
+            return;
+        }
+
+        if (!canChasePlayer || target == null || agent == null || !agent.enabled)
+        {
+            if (EnemyAnimator != null)
+            {
+                EnemyAnimator.SetBool("IsAttacking", false);
+                EnemyAnimator.SetBool("IsMoving", false);
+            }
+            return;
+        }
 
         float distancia = Vector3.Distance(transform.position, target.position);
 
@@ -54,12 +76,45 @@ public class enemynavigation : MonoBehaviour
 
     private void UpdateTarget()
     {
+        if (isDead || !canChasePlayer || target == null || agent == null || !agent.enabled)
+        {
+            return;
+        }
         agent.destination = target.position;
+    }
+
+    public void ActivarPersecucion()
+    {
+        if (isDead) return;
+
+        canChasePlayer = true;
+
+        if (agent != null && agent.enabled)
+        {
+            agent.isStopped = false;
+            if (target != null)
+            {
+                agent.destination = target.position;
+            }
+        }
     }
 
     public void die()
     {
-        EnemyAnimator.SetTrigger("die");
-        agent.isStopped = true;
+        isDead = true;
+        canChasePlayer = false;
+
+        if (EnemyAnimator != null)
+        {
+            EnemyAnimator.SetBool("IsAttacking", false);
+            EnemyAnimator.SetBool("IsMoving", false);
+            EnemyAnimator.SetTrigger("die");
+        }
+
+        if (agent != null && agent.enabled)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
     }
 }
