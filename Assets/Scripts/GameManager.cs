@@ -14,6 +14,12 @@ public class GameManager : MonoBehaviour
     public int puntosEspeciales = 0;
     public int totalEnemigosParaGanar = 3;
 
+    public string nombreEscenaVictoria = "Win";
+    public string nombreEscenaDerrota = "Lose";
+    public string nombreEscenaMenu = "Menu";
+    public string nombreEscenaNivel = "Instrucciones";
+    private const string KEY_ELIMINACIONES = "EnemigosEliminadosPartida";
+
     [Header("ParedRomper")]
     public GameObject paredDesbloqueo;
     public bool destruirParedEnVezDeOcultar = false;
@@ -82,15 +88,17 @@ public class GameManager : MonoBehaviour
         if (juegoTerminado) return;
         juegoTerminado = true;
 
-        if (panelDerrota != null)
-        {
-            panelDerrota.SetActive(true);
-        }
+        GuardarEliminacionesYIrAEscena("Lose");
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        //if (panelDerrota != null)
+        //{
+        //    panelDerrota.SetActive(true);
+        //}
 
-        Time.timeScale = 0f;
+        //Cursor.lockState = CursorLockMode.None;
+        //Cursor.visible = true;
+
+        //Time.timeScale = 0f;
     }
 
     public void ReiniciarNivel()
@@ -122,13 +130,31 @@ public class GameManager : MonoBehaviour
         if (juegoTerminado) return;
 
         juegoTerminado = true;
-        if (panelVictoria != null)
-        {
-            panelVictoria.SetActive(true);
-        }
 
+        GuardarEliminacionesYIrAEscena("Win");
+        
+        //if (panelVictoria != null)
+        //{
+        //    panelVictoria.SetActive(true);
+        //}
+
+        //Cursor.lockState = CursorLockMode.None;
+        //Cursor.visible = false;
+        //Time.timeScale = 0f;
+    }
+
+    private void GuardarEliminacionesYIrAEscena(string nombreEscena)
+    {
+        PlayerPrefs.SetInt(KEY_ELIMINACIONES, enemigosAsesinados);
+        PlayerPrefs.Save();
+
+        Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = false;
-        Time.timeScale = 0f;
+        Cursor.visible = true;
+
+        if (!string.IsNullOrEmpty(nombreEscena))
+        {
+            SceneManager.LoadScene(nombreEscena);
+        }
     }
 }

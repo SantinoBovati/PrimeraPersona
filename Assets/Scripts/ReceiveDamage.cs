@@ -7,6 +7,7 @@ public class ReceiveDamage : MonoBehaviour
 {
 
     public int health = 100;
+    private int healthMax;
 
     public TextMeshProUGUI HealthText;
 
@@ -22,15 +23,43 @@ public class ReceiveDamage : MonoBehaviour
     public GameObject monedaPrefab;
     public float offsetAlturaMoneda = 0.5f;
 
+    private Camera camaraPrincipal;
+
     void Start()
     {
+        healthMax = Mathf.Max(1, health);
         enemynavigation = GetComponent<enemynavigation>();
+        camaraPrincipal = Camera.main;
+
+        if (BarraHealth != null)
+        {
+            BarraHealth.fillAmount = (float)health / healthMax;
+        }
     }
 
 
     void Update()
     {
         
+    }
+
+    void LateUpdate()
+    {
+        if (canvasdevida != null && canvasdevida.activeSelf)
+        {
+            if (camaraPrincipal == null)
+            {
+                camaraPrincipal = Camera.main;
+            }
+
+            if (camaraPrincipal != null)
+            {
+                canvasdevida.transform.LookAt(
+                    canvasdevida.transform.position + camaraPrincipal.transform.rotation * Vector3.forward,
+                    camaraPrincipal.transform.rotation * Vector3.up
+                );
+            }
+        }
     }
 
     private void OnCollisionStay(Collision collision)

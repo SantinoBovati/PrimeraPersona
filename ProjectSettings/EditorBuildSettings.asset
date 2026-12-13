@@ -6,8 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Scenes/Menu.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Instrucciones.unity
+    guid: 0bf0184becf4d46449d8b7ea2051d39d
+  - enabled: 1
+    path: Assets/Scenes/PlaygroundFirst.unity
+    guid: 707acc8dffb72b144bb1ffbe1c965f3d
+  - enabled: 1
+    path: Assets/Scenes/Win.unity
+    guid: e57777de5f0b3f743a3230fdd7cd9c57
+  - enabled: 1
+    path: Assets/Scenes/Lose.unity
+    guid: 0c6a2d1a4ab505445bd3cb60649d80f8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
