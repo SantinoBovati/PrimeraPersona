@@ -23,6 +23,8 @@ public class ReceiveDamage : MonoBehaviour
     public GameObject monedaPrefab;
     public float offsetAlturaMoneda = 0.5f;
 
+    public ParticleSystem particulasMuerte;
+
     private Camera camaraPrincipal;
 
     void Start()
@@ -34,6 +36,11 @@ public class ReceiveDamage : MonoBehaviour
         if (BarraHealth != null)
         {
             BarraHealth.fillAmount = (float)health / healthMax;
+        }
+
+        if (particulasMuerte != null)
+        {
+            particulasMuerte.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
     }
 
@@ -54,10 +61,7 @@ public class ReceiveDamage : MonoBehaviour
 
             if (camaraPrincipal != null)
             {
-                canvasdevida.transform.LookAt(
-                    canvasdevida.transform.position + camaraPrincipal.transform.rotation * Vector3.forward,
-                    camaraPrincipal.transform.rotation * Vector3.up
-                );
+                canvasdevida.transform.LookAt(canvasdevida.transform.position + camaraPrincipal.transform.rotation * Vector3.forward,camaraPrincipal.transform.rotation * Vector3.up);
             }
         }
     }
@@ -88,6 +92,11 @@ public class ReceiveDamage : MonoBehaviour
                 if (col != null)
                 {
                     col.enabled = false;
+                }
+
+                if (particulasMuerte != null)
+                {
+                    particulasMuerte.Play();
                 }
 
                 SoltarMoneda();
