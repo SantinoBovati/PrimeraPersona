@@ -14,7 +14,11 @@ namespace StarterAssets
 		public bool jump;
 		public bool sprint;
 
-		[Header("Movement Settings")]
+        [Header("Sonido de disparo")]
+        public AudioSource audioSource;
+        public AudioClip sonidoDisparo;
+
+        [Header("Movement Settings")]
 		public bool analogMovement;
 
 		[Header("Mouse Cursor Settings")]
@@ -64,6 +68,10 @@ namespace StarterAssets
             if (isReloading) return;
 
             Debug.Log("REAL SHOOT");
+            if (audioSource != null && sonidoDisparo != null)
+            {
+                audioSource.PlayOneShot(sonidoDisparo);
+            }
             GameObject newProjectile = Instantiate(projectileprefab, shootspawnpoint.position, shootspawnpoint.rotation);
             newProjectile.name = "Projectile " + Time.time;
             newProjectile.GetComponent<Rigidbody>().AddForce(shootspawnpoint.up * shootforce, ForceMode.Impulse);

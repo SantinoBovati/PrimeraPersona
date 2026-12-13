@@ -15,10 +15,73 @@ public class PlayerCollision : MonoBehaviour
 
     public UnityEngine.UI.Image barravida;
 
+    [Header("Sonido de pasos")]
+    public AudioSource pasosAudioSource;
+    public AudioClip sonidoPasos;
+    public float velocidadMinimaPasos = 0.1f;
+
+    [Header("Sonido de ataque enemigo")]
+    public AudioSource ataqueEnemigoAudioSource;
+    public AudioClip sonidoAtaqueEnemigo;
+
+    private CharacterController characterController;
+
     void Start()
     {
         vida = vidaMax;
         ActualizarBarraVida();
+
+        characterController = GetComponent<CharacterController>();
+
+        if (pasosAudioSource != null)
+        {
+            pasosAudioSource.loop = true;
+            pasosAudioSource.playOnAwake = false;
+            if (sonidoPasos != null && pasosAudioSource.clip == null)
+            {
+                pasosAudioSource.clip = sonidoPasos;
+            }
+        }
+    }
+
+    void Update()
+    {
+        ActualizarSonidoPasos();
+    }
+
+    void ActualizarSonidoPasos()
+    {
+        if (pasosAudioSource == null || pasosAudioSource.clip == null) return;
+
+        if (muerto || Time.timeScale <= 0f)
+        {
+            if (pasosAudioSource.isPlaying)
+                pasosAudioSource.Stop();
+            return;
+        }
+
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
+        bool hayInputWASD = Mathf.Abs(h) > 0.01f || Mathf.Abs(v) > 0.01f;
+
+        bool seEstaMoviendo = hayInputWASD;
+
+        if (characterController != null)
+        {
+            Vector3 velHorizontal = new Vector3(characterController.velocity.x, 0f, characterController.velocity.z);
+            seEstaMoviendo = hayInputWASD && velHorizontal.magnitude > velocidadMinimaPasos && characterController.isGrounded;
+        }
+
+        if (seEstaMoviendo)
+        {
+            if (!pasosAudioSource.isPlaying)
+                pasosAudioSource.Play();
+        }
+        else
+        {
+            if (pasosAudioSource.isPlaying)
+                pasosAudioSource.Stop();
+        }
     }
 
     void OnControllerColliderHit(ControllerColliderHit hit)
@@ -38,6 +101,11 @@ public class PlayerCollision : MonoBehaviour
         proximoGolpe = Time.time + tiempoEntreGolpes;
         vida = Mathf.Max(0, vida - cantidad);
         ActualizarBarraVida();
+
+        if (ataqueEnemigoAudioSource != null && sonidoAtaqueEnemigo != null)
+        {
+            ataqueEnemigoAudioSource.PlayOneShot(sonidoAtaqueEnemigo);
+        }
 
         if (vida <= 0)
         {
