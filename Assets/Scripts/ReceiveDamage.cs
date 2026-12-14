@@ -25,6 +25,9 @@ public class ReceiveDamage : MonoBehaviour
 
     public ParticleSystem particulasMuerte;
 
+    public GameObject paredAlMorir;
+    public bool destruirParedAlMorir = false;
+
     private Camera camaraPrincipal;
 
     void Start()
@@ -97,6 +100,18 @@ public class ReceiveDamage : MonoBehaviour
                 if (particulasMuerte != null)
                 {
                     particulasMuerte.Play();
+                }
+
+                if (paredAlMorir != null)
+                {
+                    if (destruirParedAlMorir)
+                    {
+                        Destroy(paredAlMorir);
+                    }
+                    else
+                    {
+                        paredAlMorir.SetActive(false);
+                    }
                 }
 
                 SoltarMoneda();

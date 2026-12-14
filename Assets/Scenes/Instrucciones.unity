@@ -728,7 +728,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: Te encuentras en unas backrooms donde hay zombies. Tu mision es derrotar
-    a los subtitos del zombie lider para descubrir una pared oculta donde se encuentra
+    a los subditos del zombie lider para descubrir una pared oculta donde se encuentra
     la salida.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1177,7 +1177,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Si perdes vida, no olvides agarrar las monedas de vida!
+  m_text: "Si perd\xE9s vida, no olvides agarrar las monedas de vida!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

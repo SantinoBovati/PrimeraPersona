@@ -14,6 +14,9 @@ public class GameManager : MonoBehaviour
     public int puntosEspeciales = 0;
     public int totalEnemigosParaGanar = 3;
 
+    public GameObject cartelparedhabilitada;
+    public float duracionCartel = 5f;
+
     public string nombreEscenaVictoria = "Win";
     public string nombreEscenaDerrota = "Lose";
     public string nombreEscenaMenu = "Menu";
@@ -22,6 +25,7 @@ public class GameManager : MonoBehaviour
 
     [Header("ParedRomper")]
     public GameObject paredDesbloqueo;
+    public GameObject paredDesbloqueo2;
     public bool destruirParedEnVezDeOcultar = false;
 
     [Header("Boss final")]
@@ -51,6 +55,11 @@ public class GameManager : MonoBehaviour
         Cursor.visible = false;
 
         ActualizarContadorTexto();
+
+        if (cartelparedhabilitada != null)
+        {
+            cartelparedhabilitada.SetActive(false);
+        }
     }
 
     public void EnemyKilledIncrement()
@@ -60,19 +69,33 @@ public class GameManager : MonoBehaviour
         enemigosAsesinados++;
         ActualizarContadorTexto();
 
-        if (!paredAbierta && enemigosAsesinados >= 2 && paredDesbloqueo != null)
+        if (!paredAbierta && enemigosAsesinados >= 5 && paredDesbloqueo != null && paredDesbloqueo2 != null)
         {
             paredAbierta = true;
 
             if (destruirParedEnVezDeOcultar)
             {
                 Destroy(paredDesbloqueo);
+                Destroy(paredDesbloqueo2);
             }
             else
             {
                 paredDesbloqueo.SetActive(false);
+                paredDesbloqueo2.SetActive(false);
+            }
+
+            if (cartelparedhabilitada != null)
+            {
+                StartCoroutine(MostrarCartelTemporal());
             }
         }
+    }
+
+    private System.Collections.IEnumerator MostrarCartelTemporal()
+    {
+        cartelparedhabilitada.SetActive(true);
+        yield return new WaitForSeconds(duracionCartel);
+        cartelparedhabilitada.SetActive(false);
     }
 
     public void SumarPuntosEspeciales(int cantidad)
