@@ -1,3 +1,3 @@
-GitHub destinado a mostrar la evolución del trabajo TP del 1era y 3era persona de Motores Graficos.
+Base de Proyecto final para Motores Gráficos 1 y Programación 2
 
-26/10 18hs: Agregué un cubo para probar que todo funcione bien.
+Estado: Build terminada
