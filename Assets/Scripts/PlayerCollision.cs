@@ -7,7 +7,6 @@ public class PlayerCollision : MonoBehaviour
     public int vidaMax = 100;
     public int dano = 20;
     public float tiempoEntreGolpes = 2.15f;
-    public int curacionVida = 20;
 
     public int vida;
     float proximoGolpe;

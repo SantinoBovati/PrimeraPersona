@@ -47,28 +47,6 @@ public class ReceiveDamage : MonoBehaviour
         }
     }
 
-
-    void Update()
-    {
-        
-    }
-
-    void LateUpdate()
-    {
-        if (canvasdevida != null && canvasdevida.activeSelf)
-        {
-            if (camaraPrincipal == null)
-            {
-                camaraPrincipal = Camera.main;
-            }
-
-            if (camaraPrincipal != null)
-            {
-                canvasdevida.transform.LookAt(canvasdevida.transform.position + camaraPrincipal.transform.rotation * Vector3.forward,camaraPrincipal.transform.rotation * Vector3.up);
-            }
-        }
-    }
-
     private void OnCollisionStay(Collision collision)
     {
         if (collision.gameObject.CompareTag("Projectile"))

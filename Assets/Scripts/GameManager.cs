@@ -19,17 +19,12 @@ public class GameManager : MonoBehaviour
 
     public string nombreEscenaVictoria = "Win";
     public string nombreEscenaDerrota = "Lose";
-    public string nombreEscenaMenu = "Menu";
-    public string nombreEscenaNivel = "Instrucciones";
     private const string KEY_ELIMINACIONES = "EnemigosEliminadosPartida";
 
     [Header("ParedRomper")]
     public GameObject paredDesbloqueo;
     public GameObject paredDesbloqueo2;
     public bool destruirParedEnVezDeOcultar = false;
-
-    [Header("Boss final")]
-    public ReceiveDamage boss;
 
     private bool paredAbierta = false;
     private bool juegoTerminado = false;
