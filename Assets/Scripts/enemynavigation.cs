@@ -12,11 +12,22 @@ public class enemynavigation : MonoBehaviour
     public bool isDead = false;
     public bool canChasePlayer = true;
 
+    public int danoAtaque = 20;
+    public float tiempoEntreGolpes = 2.15f;
+    private float proximoGolpe = 0f;
+    private PlayerCollision playerCollision;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
-        target = GameObject.FindGameObjectWithTag("Player").transform;
         EnemyAnimator = GetComponentInChildren<Animator>();
+
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj != null)
+        {
+            target = playerObj.transform;
+            playerCollision = playerObj.GetComponent<PlayerCollision>();
+        }
 
         if (agent != null && agent.enabled && !canChasePlayer)
         {
@@ -30,7 +41,6 @@ public class enemynavigation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
         if (isDead)
         {
             return;
@@ -47,19 +57,21 @@ public class enemynavigation : MonoBehaviour
         }
 
         float distancia = Vector3.Distance(transform.position, target.position);
+        float rangoAtaque = agent.stoppingDistance + 0.25f;
 
-        if (distancia <= 1.5f)
+        if (distancia <= rangoAtaque)
         {
             EnemyAnimator.SetBool("IsAttacking", true);
+
+            if (playerCollision != null && Time.time >= proximoGolpe)
+            {
+                proximoGolpe = Time.time + tiempoEntreGolpes;
+                playerCollision.RecibirDano(danoAtaque);
+            }
         }
         else
         {
             EnemyAnimator.SetBool("IsAttacking", false);
-        }
-
-        if (isDead)
-        {
-            return;
         }
 
         bool isMoving = agent.velocity.magnitude > 0.1f && !agent.isStopped;

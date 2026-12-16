@@ -5511,6 +5511,8 @@ MonoBehaviour:
   EnemyAnimator: {fileID: 293950799}
   isDead: 0
   canChasePlayer: 0
+  danoAtaque: 20
+  tiempoEntreGolpes: 2.15
 --- !u!114 &293950807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10680,6 +10682,8 @@ MonoBehaviour:
   EnemyAnimator: {fileID: 565393810}
   isDead: 0
   canChasePlayer: 1
+  danoAtaque: 20
+  tiempoEntreGolpes: 2.15
 --- !u!54 &565393814
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -21785,6 +21789,8 @@ MonoBehaviour:
   EnemyAnimator: {fileID: 915904569}
   isDead: 0
   canChasePlayer: 1
+  danoAtaque: 20
+  tiempoEntreGolpes: 2.15
 --- !u!95 &915904569 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 749c582d875ac374e94cb028e82884c5, type: 3}
@@ -24281,6 +24287,8 @@ MonoBehaviour:
   EnemyAnimator: {fileID: 565393810}
   isDead: 0
   canChasePlayer: 1
+  danoAtaque: 20
+  tiempoEntreGolpes: 2.15
 --- !u!4 &1055977879 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4892e8b57b6725543a1da0cd95caabbb, type: 3}
@@ -30863,6 +30871,8 @@ MonoBehaviour:
   EnemyAnimator: {fileID: 1205774629}
   isDead: 0
   canChasePlayer: 1
+  danoAtaque: 20
+  tiempoEntreGolpes: 2.15
 --- !u!95 &1205774629 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 749c582d875ac374e94cb028e82884c5, type: 3}
@@ -30898,7 +30908,7 @@ Transform:
   m_GameObject: {fileID: 1212624338}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.025, z: -0}
+  m_LocalPosition: {x: -0, y: -0.26, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -61830,6 +61840,8 @@ MonoBehaviour:
   EnemyAnimator: {fileID: 565393810}
   isDead: 0
   canChasePlayer: 1
+  danoAtaque: 20
+  tiempoEntreGolpes: 2.15
 --- !u!114 &2035201922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64323,8 +64335,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   vidaMax: 100
-  dano: 20
-  tiempoEntreGolpes: 2.15
   vida: 0
   barravida: {fileID: 105604690}
   pasosAudioSource: {fileID: 5393215579111688486}
